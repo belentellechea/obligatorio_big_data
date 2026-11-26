@@ -106,22 +106,22 @@ run_id: `20261117T193710-b842d1` · ingest_date: `2026-11-17`
 
 ## Catálogo de datasets
 
-- `curated.movie` · parquet (snappy) · 751582 filas · dueño: Arquitecto/a de Datos · upstream: curated.title, curated.rating
-- `curated.person` · parquet (snappy) · 15564934 filas · dueño: Ingeniero/a de Datos · upstream: raw.name_basics
-- `curated.person_known_for` · parquet (snappy) · 25213292 filas · dueño: Ingeniero/a de Datos · upstream: raw.name_basics
-- `curated.person_profession` · parquet (snappy) · 17293307 filas · dueño: Ingeniero/a de Datos · upstream: curated.person
-- `curated.rating` · parquet (snappy) · 1726690 filas · dueño: Ingeniero/a de Datos · upstream: raw.title_ratings
-- `curated.title` · parquet (snappy) · 12903467 filas · dueño: Ingeniero/a de Datos · upstream: raw.title_basics
-- `curated.title_genre` · parquet (snappy) · 20115431 filas · dueño: Ingeniero/a de Datos · upstream: curated.title
-- `gold.genre_performance` · parquet (snappy) · 21 filas · dueño: Analista Funcional · upstream: curated.movie, curated.title_genre
-- `gold.genre_trend` · parquet (snappy) · 323 filas · dueño: Analista Funcional · upstream: curated.movie, curated.title_genre
-- `gold.kpi_summary` · parquet (snappy) · 10 filas · dueño: Analista Funcional · upstream: gold.*
-- `gold.programming_shortlist` · parquet (snappy) · 50 filas · dueño: Analista Funcional · upstream: curated.movie
-- `gold.runtime_capacity` · parquet (snappy) · 6 filas · dueño: Analista Funcional · upstream: curated.movie
-- `gold.talent_power` · parquet (snappy) · 100 filas · dueño: Analista Funcional · upstream: curated.movie, curated.person, curated.person_profession, curated.person_known_for
-- `landing.name_basics` · tsv.gz · - filas · dueño: Ingeniero/a de Datos · upstream: source.imdb.name.basics.tsv
-- `landing.title_basics` · tsv.gz · - filas · dueño: Ingeniero/a de Datos · upstream: source.imdb.title.basics.tsv
-- `landing.title_ratings` · tsv.gz · - filas · dueño: Ingeniero/a de Datos · upstream: source.imdb.title.ratings.tsv
-- `raw.name_basics` · parquet (snappy) · 15565051 filas · dueño: Ingeniero/a de Datos · upstream: landing.name_basics
-- `raw.title_basics` · parquet (snappy) · 12904607 filas · dueño: Ingeniero/a de Datos · upstream: landing.title_basics
-- `raw.title_ratings` · parquet (snappy) · 1726690 filas · dueño: Ingeniero/a de Datos · upstream: landing.title_ratings
+- `curated.movie` · parquet (snappy) · 751582 filas · upstream: curated.title, curated.rating
+- `curated.person` · parquet (snappy) · 15564934 filas · upstream: raw.name_basics
+- `curated.person_known_for` · parquet (snappy) · 25213292 filas · upstream: raw.name_basics
+- `curated.person_profession` · parquet (snappy) · 17293307 filas · upstream: curated.person
+- `curated.rating` · parquet (snappy) · 1726690 filas · upstream: raw.title_ratings
+- `curated.title` · parquet (snappy) · 12903467 filas · upstream: raw.title_basics
+- `curated.title_genre` · parquet (snappy) · 20115431 filas · upstream: curated.title
+- `gold.genre_performance` · parquet (snappy) · 21 filas · upstream: curated.movie, curated.title_genre
+- `gold.genre_trend` · parquet (snappy) · 323 filas · upstream: curated.movie, curated.title_genre
+- `gold.kpi_summary` · parquet (snappy) · 10 filas · upstream: gold.*
+- `gold.programming_shortlist` · parquet (snappy) · 50 filas · upstream: curated.movie
+- `gold.runtime_capacity` · parquet (snappy) · 6 filas · upstream: curated.movie
+- `gold.talent_power` · parquet (snappy) · 100 filas · upstream: curated.movie, curated.person, curated.person_profession, curated.person_known_for
+- `landing.name_basics` · tsv.gz · - filas · upstream: source.imdb.name.basics.tsv
+- `landing.title_basics` · tsv.gz · - filas · upstream: source.imdb.title.basics.tsv
+- `landing.title_ratings` · tsv.gz · - filas · upstream: source.imdb.title.ratings.tsv
+- `raw.name_basics` · parquet (snappy) · 15565051 filas · upstream: landing.name_basics
+- `raw.title_basics` · parquet (snappy) · 12904607 filas · upstream: landing.title_basics
+- `raw.title_ratings` · parquet (snappy) · 1726690 filas · upstream: landing.title_ratings

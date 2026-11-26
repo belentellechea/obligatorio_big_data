@@ -1,13 +1,10 @@
 """Tests unitarios de las transformaciones (pytest). Corren en Spark local sobre DataFrames chicos."""
+
 import sys
 from pathlib import Path
-
 import pytest
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
 from pyspark.sql import SparkSession, functions as F  # noqa: E402
-
 from datalake import transforms as T  # noqa: E402
 from datalake.quality import apply_row_rules, split_valid_quarantine  # noqa: E402
 

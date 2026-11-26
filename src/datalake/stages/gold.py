@@ -1,4 +1,4 @@
-"""Etapa 4 - GOLD: data marts con los KPIs de la cadena de cines (Opción 2).
+"""Etapa 4 - GOLD: data marts con los KPIs de la cadena de cines.
 
 Todos los indicadores salen de curated.movie (+ géneros y personas). Cada mart responde UNA pregunta de negocio:
 
@@ -14,13 +14,11 @@ Sesgos controlados:
   - Muestras chicas: se exige un mínimo de votos por película y de películas por género/persona.
   - Ratings con pocos votos: se usa el rating bayesiano (weighted_rating) para rankear.
 """
+
 from __future__ import annotations
-
 import datetime as dt
-
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
-
 from .. import transforms as T
 from ..catalog import write_dataset
 from ..common import PipelineContext, get_logger

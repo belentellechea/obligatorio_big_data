@@ -3,8 +3,8 @@
 El acceso a archivos se hace siempre con la API de Hadoop FileSystem (vía la JVM de Spark), así el mismo
 código funciona en disco local (desarrollo) y en HDFS (cluster Docker) sin cambios.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 import datetime as dt
 import json
 import logging
@@ -12,7 +12,6 @@ import os
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
-
 import yaml
 from pyspark.sql import SparkSession
 

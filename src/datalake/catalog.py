@@ -6,15 +6,13 @@ Cada dataset que se escribe en el lago queda registrado en la zona `metadata` co
   - metadatos operativos: run_id, fecha de ingesta, timestamp de actualización
   - linaje: de qué datasets proviene
 
-Es un catálogo "liviano" en JSON (un archivo por dataset). En producción se reemplazaría por
-Hive Metastore / AWS Glue Data Catalog / Apache Atlas sin cambiar el contrato de los campos.
+Es un archivo JSON por dataset. En producción se reemplazaría por Hive Metastore / 
+AWS Glue Data Catalog / Apache Atlas sin cambiar el contrato de los campos.
 """
+
 from __future__ import annotations
-
 import json
-
 from pyspark.sql import DataFrame
-
 from .common import FS, PipelineContext, get_logger, utc_now, write_json
 
 log = get_logger("catalog")
@@ -136,7 +134,7 @@ def write_dataset(
         extra=extra,
     )
     if also_csv:
-        # Export plano para herramientas de BI (Power BI / Tableau / Excel). Solo para la zona gold (datos chicos).
+        # Export plano para herramientas de BI. Solo para la zona gold (datos chicos).
         csv_path = ctx.zone_path(zone, ctx.source["name"], "_exports", name)
         written.coalesce(1).write.mode("overwrite").option("header", True).csv(csv_path)
     return path

@@ -11,8 +11,8 @@ Ejemplos:
   # Re-ejecutar solo algunas etapas (las cargas son idempotentes por ingest_date)
   python run_pipeline.py --stages curated gold report
 """
-from __future__ import annotations
 
+from __future__ import annotations
 import argparse
 import datetime as dt
 import sys
@@ -34,7 +34,7 @@ def parse_args():
     p.add_argument("--config", default=str(ROOT / "config" / "pipeline.yaml"))
     p.add_argument("--base", help="Ruta base del Data Lake (local o hdfs://)")
     p.add_argument("--source", help="Carpeta con los TSV de IMDb")
-    p.add_argument("--ingest-date", default=dt.date.today().isoformat(), help="Fecha lógica de la entrega (YYYY-MM-DD)")
+    p.add_argument("--ingest-date", default=dt.date.today().isoformat(), help="Fecha (YYYY-MM-DD)")
     p.add_argument("--stages", nargs="+", default=STAGES, choices=STAGES)
     p.add_argument("--master", help="Spark master (por defecto local[*])")
     p.add_argument("--reports-dir", default=str(ROOT / "reports"))

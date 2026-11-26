@@ -9,12 +9,10 @@ Por cada dataset:
 
 Salidas (curated/imdb/...): title, title_genre, rating, person, person_profession, person_known_for, movie
 """
+
 from __future__ import annotations
-
 import datetime as dt
-
 from pyspark.sql import functions as F
-
 from .. import transforms as T
 from ..catalog import write_dataset
 from ..common import PipelineContext, get_logger
@@ -54,7 +52,7 @@ def run(ctx: PipelineContext) -> dict:
     q = ctx.quality
     max_year = dt.date.fromisoformat(ctx.ingest_date).year + q["max_future_years"]
 
-    # ---------------- title.basics
+    # title.basics
     titles_valid, rep_t, chk_t = _process(
         ctx, "title_basics", T.type_title_basics(_read_raw(ctx, "title_basics")),
         T.title_basics_rules(q["min_year"], max_year, q["max_runtime_minutes"]), ["tconst"],
@@ -70,7 +68,7 @@ def run(ctx: PipelineContext) -> dict:
     write_dataset(ctx, title_genre, zone="curated", name="title_genre", owner=OWNER, upstream=["curated.title"],
                   description="Tabla puente título-género (1 fila por título y género)")
 
-    # ---------------- title.ratings
+    # title.ratings
     ratings, rep_r, chk_r = _process(ctx, "title_ratings", T.type_title_ratings(_read_raw(ctx, "title_ratings")),
                                      T.title_ratings_rules(), ["tconst"])
     ratings = ratings.select("tconst", "averageRating", "numVotes").cache()
@@ -80,7 +78,7 @@ def run(ctx: PipelineContext) -> dict:
     write_dataset(ctx, ratings, zone="curated", name="rating", owner=OWNER, upstream=["raw.title_ratings"],
                   description="Rating promedio y votos por título, tipados y validados")
 
-    # ---------------- name.basics
+    # name.basics
     people, rep_n, chk_n = _process(ctx, "name_basics", T.type_name_basics(_read_raw(ctx, "name_basics")),
                                     T.name_basics_rules(max_year), ["nconst"])
     people = people.select("nconst", "primaryName", "birthYear", "deathYear", "professions", "knownForTitles").cache()
@@ -95,7 +93,7 @@ def run(ctx: PipelineContext) -> dict:
     write_dataset(ctx, known_for, zone="curated", name="person_known_for", owner=OWNER,
                   upstream=["raw.name_basics"], description="Tabla puente persona-título por el que es conocida")
 
-    # ---------------- modelo analítico conformado
+    # modelo analítico conformado
     movie = T.build_movie(titles, ratings)
     write_dataset(ctx, movie, zone="curated", name="movie", owner="Arquitecto/a de Datos",
                   upstream=["curated.title", "curated.rating"], partition_by=["decade"],

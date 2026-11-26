@@ -4,8 +4,8 @@
 - Estructura: landing/<fuente>/<dataset>/ingest_date=YYYY-MM-DD/<archivo original>
 - Se registra tamaño y checksum para detectar archivos corruptos o re-entregas idénticas.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 from ..catalog import register_dataset
 from ..common import FS, PipelineContext, get_logger, utc_now, write_json
 

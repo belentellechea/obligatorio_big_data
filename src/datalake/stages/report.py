@@ -1,17 +1,14 @@
 """Etapa 5 - REPORTE: genera gráficos PNG y un resumen en Markdown a partir de la zona gold.
 
 Los gráficos se guardan en ./reports (local) para usarlos en el documento y en la presentación.
-Los datos de la zona gold también quedan exportados en CSV para Power BI / Tableau.
+Los datos de la capa gold también quedan exportados en CSV.
 """
+
 from __future__ import annotations
-
 from pathlib import Path
-
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-
 from ..catalog import read_catalog  # noqa: E402
 from ..common import PipelineContext, get_logger  # noqa: E402
 

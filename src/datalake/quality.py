@@ -2,20 +2,18 @@
 
 Dos tipos de controles:
   1. Reglas a nivel de fila (RowRule): cada fila que falla se marca con el motivo y se envía a cuarentena
-     en lugar de borrarse en silencio. Así el dato malo es auditable y se puede corregir en la fuente.
+     en lugar de borrarse en silencio. Así el dato 'malo' es auditable y se puede corregir en la fuente.
   2. Controles a nivel de dataset (unicidad de clave, integridad referencial, completitud, volumen).
 
 Severidad:
   - critical: si el % de filas que fallan supera el umbral configurado, el pipeline se detiene.
   - warning: se reporta, no detiene.
 """
+
 from __future__ import annotations
-
 from dataclasses import dataclass
-
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
-
 from .common import FS, PipelineContext, get_logger, utc_now, write_json
 
 log = get_logger("quality")

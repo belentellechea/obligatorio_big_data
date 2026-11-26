@@ -1,5 +1,5 @@
-# Configuración del pipeline del Data Lake - Cadena de cines (Opción 2)
-# Todas las rutas y supuestos de negocio viven acá: el código no tiene valores "mágicos".
+# Configuración del pipeline del Data Lake - Cadena de cines 
+# Todas las rutas y supuestos de negocio viven acá: el código no tiene valores "hardcodeados".
 
 datalake:
   # Local:  ./datalake      |  Cluster Docker: hdfs://namenode:9000/datalake
@@ -8,7 +8,7 @@ datalake:
 
 source:
   name: imdb
-  # Carpeta con los TSV de IMDb (pueden estar comprimidos .gz). Local o hdfs://
+  # Carpeta con los TSV de IMDb 
   path: ./data/imdb
   license: "IMDb Non-Commercial Datasets - uso personal/académico"
   datasets:
@@ -36,11 +36,11 @@ quality:
   critical_failure_threshold_pct: 5.0
 
 business:
-  # Ventana de análisis "mercado actual"
+  # Ventana de análisis (mercado actual)
   analysis_window_years: 15
   # Mínimo de votos para considerar una película en los indicadores (evita sesgo de muestras chicas)
   min_votes: 1000
-  # Percentil de votos que define un "taquillazo" (hit) junto con el rating mínimo
+  # Percentil de votos que define un "hit" junto con el rating mínimo
   hit_votes_percentile: 0.75
   hit_min_rating: 7.0
   # Mínimo de películas para reportar un género o una persona

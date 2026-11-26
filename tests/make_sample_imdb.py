@@ -3,8 +3,9 @@
 Sirve solo para probar el pipeline de punta a punta (smoke test) sin descargar los ~2 GB reales.
 Incluye a propósito datos sucios para ejercitar los controles de calidad:
 \\N como nulo, duplicados, años y duraciones fuera de rango, ratings huérfanos y filas mal formadas.
-LOS NÚMEROS QUE SALEN DE ESTA MUESTRA NO REPRESENTAN EL MERCADO REAL.
+LOS NÚMEROS QUE SALEN DE ESTA MUESTRA NO REPRESENTAN LOS DATOS REALES.
 """
+
 import argparse
 import gzip
 import random

@@ -8,11 +8,10 @@ Decisiones:
 - Columnas de linaje: `_source_file`, `_ingest_ts`, partición `ingest_date`.
 - Reconciliación de volumen: filas en el archivo de landing == filas en raw.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
-
 from ..catalog import write_dataset
 from ..common import PipelineContext, get_logger
 from ..quality import QualityReport

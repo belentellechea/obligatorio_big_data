@@ -1,9 +1,8 @@
 """Transformaciones puras (DataFrame -> DataFrame), sin I/O, para poder testearlas de forma aislada."""
-from __future__ import annotations
 
+from __future__ import annotations
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
-
 from .quality import RowRule
 
 
@@ -25,7 +24,7 @@ def deduplicate(df: DataFrame, keys: list[str], order_col: str = "_ingest_ts") -
     return df.withColumn("_rn", F.row_number().over(w)).filter("_rn = 1").drop("_rn")
 
 
-# ---------------------------------------------------------------- title.basics
+# title.basics
 # Nota: con spark.sql.ansi.enabled=false (default) un cast inválido devuelve null; el valor original se conserva
 # en columnas *_raw para que la regla de calidad detecte "venía informado pero no era numérico".
 def type_title_basics(df: DataFrame) -> DataFrame:
@@ -83,7 +82,7 @@ def explode_genres(titles: DataFrame) -> DataFrame:
     return titles.select("tconst", F.explode("genres").alias("genre")).withColumn("genre", F.trim("genre"))
 
 
-# ---------------------------------------------------------------- title.ratings
+# title.ratings
 def type_title_ratings(df: DataFrame) -> DataFrame:
     return df.select(
         _clean_str("tconst").alias("tconst"),
@@ -104,7 +103,7 @@ def title_ratings_rules() -> list[RowRule]:
     ]
 
 
-# ---------------------------------------------------------------- name.basics
+# name.basics
 def type_name_basics(df: DataFrame) -> DataFrame:
     return df.select(
         _clean_str("nconst").alias("nconst"),
@@ -141,9 +140,9 @@ def person_profession(people: DataFrame) -> DataFrame:
     return people.select("nconst", F.explode("professions").alias("profession"))
 
 
-# ---------------------------------------------------------------- modelo analítico de películas
+# modelo analítico de películas
 def build_movie(titles: DataFrame, ratings: DataFrame) -> DataFrame:
-    """Películas de estreno en cine (titleType = movie), sin contenido adulto, enriquecidas con rating."""
+    """Películas de estreno en cine (titleType = movie), enriquecidas con rating."""
     movies = titles.filter((F.col("titleType") == "movie") & (~F.col("isAdult")))
     return (
         movies.join(ratings.select("tconst", "averageRating", "numVotes"), on="tconst", how="left")
